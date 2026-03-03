@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pokémon Team Builder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Pokémon Team Builder</h1>
+
+    <section class="panel">
+      <h2>Find a Pokémon</h2>
+      <form id="searchForm" autocomplete="off">
+        <label for="pokemonInput">Pokémon name or ID (1–151 works):</label>
+        <div class="row">
+          <input id="pokemonInput" type="text" placeholder="e.g. pikachu or 25" required />
+          <button id="submitBtn" type="submit">Submit</button>
+        </div>
+        <p id="status" class="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="panel" id="detailsPanel" hidden>
+      <h2>Selection</h2>
+
+      <div class="details">
+        <div class="spriteWrap">
+          <img id="pokeImg" alt="Pokémon sprite" />
+        </div>
+
+        <div class="info">
+          <p><strong>Name:</strong> <span id="pokeName"></span></p>
+          <p><strong>ID:</strong> <span id="pokeId"></span></p>
+
+          <div class="audioBlock">
+            <p><strong>Sound:</strong></p>
+            <audio id="pokeAudio" controls></audio>
+            <p class="hint">If audio doesn’t exist for a Pokémon, the player will be disabled.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="moves">
+        <h3>Choose 4 Moves</h3>
+
+        <div class="moveGrid">
+          <label>
+            Move 1
+            <select id="move1"></select>
+          </label>
+          <label>
+            Move 2
+            <select id="move2"></select>
+          </label>
+          <label>
+            Move 3
+            <select id="move3"></select>
+          </label>
+          <label>
+            Move 4
+            <select id="move4"></select>
+          </label>
+        </div>
+
+        <button id="addBtn" type="button">Add to Team</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Your Team (max 6)</h2>
+      <div id="team" class="team"></div>
+      <button id="clearTeamBtn" type="button" class="secondary">Clear Team</button>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
